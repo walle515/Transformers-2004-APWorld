@@ -149,7 +149,10 @@ ITEMS = [
     ITEM("Alaska Level Unlock", 164, ItemClassification.progression),
     ITEM("Starship Level Unlock", 165, ItemClassification.progression),
     ITEM("Pacific Island Level Unlock", 166, ItemClassification.progression),
-    ITEM("Unicron Level Unlock", 167, ItemClassification.progression)
+    ITEM("Unicron Level Unlock", 167, ItemClassification.progression),
+    
+    # Progressive Level Unlock for non-random levels
+    ITEM("Progressive Level Unlock", 168, ItemClassification.progression)
 ]
 
 
@@ -164,6 +167,10 @@ Level_Name = {
     6 : "Pacific Island",
     7 : "Cybertron"
 }
+
+
+
+Level_ID = {name: id for id, name in Level_Name.items()}
 
 
 

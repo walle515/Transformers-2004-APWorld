@@ -2,6 +2,7 @@ from . import database
 from BaseClasses import ItemClassification
 from worlds.Files import APPatch
 import zipfile
+import os
 
 
 
