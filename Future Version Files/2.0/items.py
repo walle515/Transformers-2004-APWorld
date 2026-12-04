@@ -50,11 +50,19 @@ def create_all_items(world: Transformers04World):
     start_inventory = world.options.start_inventory.values
     start_inventory_levels = [False for _ in range(len(database.Level_Unlocks))]
     start_level_detected = False
+    levels = 0
     for x in range(len(database.Level_Unlocks)):
         if start_inventory.get(database.Level_Unlocks[x], 0) > 0:
             world.log.info(f"Starting Inventory Level Detected: {database.Level_Name[x]}")
             start_inventory_levels[x] = True
             start_level_detected = True
+        levels += 1
+    
+    # Create a random number for later
+    random_num = world.random.randint(0,6)
+    
+    
+
     
     
     # Create Item Pool
@@ -66,4 +74,21 @@ def create_all_items(world: Transformers04World):
     
     
     # Add level unlocks to the item pool based on options
-    
+    if world.options.randomize_levels:
+        if not world.options.add_boss_locations:
+            if start_level_detected:
+                unlocks = database.Level_Unlocks
+                for x in range(len(database.Level_Unlocks)):
+                    if world.options.start_inventory.get(database.Level_Unlocks[x], 0) > 0:
+                        unlocks.remove(database.Level_Unlocks[x])
+                if len(unlocks) < len(database.Boss_Locations):
+                    for _ in range(len(database.Boss_Locations)-len(unlocks)):
+                        unlocks.append(world.create_filler())
+                while any(
+                
+                ):
+                    world.random.shuffle(unlocks)
+                boss_loc = {
+                    loc: unlock
+                    for loc, unlock in zip(unlocks, database.Boss_Locations)
+                }

@@ -524,6 +524,18 @@ Level_Unlocks = [
 
 
 
+Boss_Locations = [
+    "Amazon Boss",
+    "Antarctica Boss",
+    "Deep Amazon Boss",
+    "Mid Atlantic Boss",
+    "Alaska Complete",
+    "Starship Boss",
+    "Pacific Island Boss"
+]
+
+
+
 Explosive_Minicons = [
     "Claymore",
     "Failsafe",

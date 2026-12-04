@@ -60,7 +60,8 @@ class Transformers04World(World):
             "visible_progression_items",
             "death_link",
             "debug_mode",
-            "bunkers_not_progressive"
+            "bunkers_not_progressive",
+            "add_boss_locations"
         )
     
     def generate_output(self, output_directory: str):

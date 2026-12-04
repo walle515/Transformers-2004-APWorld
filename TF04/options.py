@@ -16,7 +16,7 @@ from Options import Choice, OptionGroup, PerGameCommonOptions, Range, Toggle, De
 
 class TrapChance(Range):
     """
-    Percentage change to have a trap instead of a random filler
+    Percentage chance to have a trap instead of a random filler
     """
     display_name = "Trap Chance"
     
