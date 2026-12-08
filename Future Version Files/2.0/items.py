@@ -81,14 +81,4 @@ def create_all_items(world: Transformers04World):
                 for x in range(len(database.Level_Unlocks)):
                     if world.options.start_inventory.get(database.Level_Unlocks[x], 0) > 0:
                         unlocks.remove(database.Level_Unlocks[x])
-                if len(unlocks) < len(database.Boss_Locations):
-                    for _ in range(len(database.Boss_Locations)-len(unlocks)):
-                        unlocks.append(world.create_filler())
-                while any(
                 
-                ):
-                    world.random.shuffle(unlocks)
-                boss_loc = {
-                    loc: unlock
-                    for loc, unlock in zip(unlocks, database.Boss_Locations)
-                }
