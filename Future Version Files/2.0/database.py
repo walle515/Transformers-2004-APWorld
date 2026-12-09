@@ -1,4 +1,5 @@
 from BaseClasses import ItemClassification
+from enum import IntEnum
 
 
 
@@ -175,165 +176,194 @@ Level_ID = {name: id for id, name in Level_Name.items()}
 
 
 
+class Logic(IntEnum):
+    none = 0
+    slipstream = 1
+    highjump = 2
+    slip_or_high = 3            #slipstream or highjump
+    slip_and_high = 4           #slipstream and highjump
+    explosive = 5               #any explosive
+    explosive_and_slip = 6      #explosive and slipstream
+    dash_or_slip = 7            #dash or slipstream
+    damage_boost = 8            #flashbang or hailstorm
+    slip_or_hail = 9            #slipstream or hailstorm
+    slip_or_damage = 10         #slipstream or damage boost
+    slip_dash_damage = 11       #slipstream or dash or flashbang or hailstorm
+    high_dash_or_slip = 12      #(highjump and dash) or slipstream
+    slip_dash_hail = 13         #dash or hailstorm or slipstream
+    dash_high_slip = 14         #dash and highjump and slipstream
+    slip_range_look = 15        #slipstream and (rangefinder or lookout)
+    
+
+
+
+
 class LOCATION:
     name: str
     id: int
     level: str
+    Default_Logic: Logic
+    Easy_Skip_Logic: Logic
+    Hard_Skip_Logic: Logic
     
-    def __init__(self, name, id, level):
+    def __init__(self, name, id, level, default, easy, hard):
         self.name = name
         self.id = id
         self.level = level
+        self.Default_Logic = default
+        self.Easy_Skip_Logic = easy
+        self.Hard_Skip_Logic = hard
 
 
 
+#Location name, ID, Level Name, Default Logic, Easy Skip Logic, Hard Skip Logic, special requirement(s)
 LOCATIONS = [
     #Amazon
-    LOCATION("Amazon-Claymore Cave", 1, Level_Name[0]),
-    LOCATION("Amazon-Spire", 2, Level_Name[0]),
-    LOCATION("Amazon-Neighboring Mountain", 3, Level_Name[0]),
-    LOCATION("Amazon-Ravine Cliff Cave", 4, Level_Name[0]),
-    LOCATION("Amazon-Pressurepoint's Corner", 5, Level_Name[0]),
-    LOCATION("Amazon-Foot of the Mountain", 6, Level_Name[0]),
-    LOCATION("Amazon-Mountain Ruins", 7, Level_Name[0]),
-    LOCATION("Amazon-Before the Waterfall Bridge", 8, Level_Name[0]),
-    LOCATION("Amazon-Spidertank Triplets", 9, Level_Name[0]),
-    LOCATION("Amazon-Ruined Temple Alcove", 10, Level_Name[0]),
-    LOCATION("Amazon-Forest before the Bridge", 11, Level_Name[0]),
-    LOCATION("Amazon-Ruined Temple Ledge", 12, Level_Name[0]),
-    LOCATION("Amazon-Forest before Firefight", 13, Level_Name[0]),
-    LOCATION("Amazon-Tutorial Minicon", 14, Level_Name[0]),
-    LOCATION("Amazon-Ruined Temple Courtyard", 15, Level_Name[0]),
-    LOCATION("Amazon-Light Unit Party", 16, Level_Name[0]),
-    LOCATION("Amazon-Hidden Cave", 17, Level_Name[0]),
-    LOCATION("Amazon-Riverside Ledge", 18, Level_Name[0]),
-    LOCATION("Amazon-Waterfall Base", 19, Level_Name[0]),
-    LOCATION("Amazon-Forest after the Bridge", 20, Level_Name[0]),
-    LOCATION("Amazon-Surprise", 21, Level_Name[0]),
-    LOCATION("Amazon-Forgettable Location", 22, Level_Name[0]),
-    LOCATION("Amazon-Medium Unit Party", 23, Level_Name[0]),
-    LOCATION("Amazon-Forest Across from the Basin 1", 24, Level_Name[0]),
-    LOCATION("Amazon-Forest Across from the Basin 2", 25, Level_Name[0]),
+    LOCATION("Amazon-Claymore Cave", 1, Level_Name[0], Logic.none, Logic.none, Logic.none),
+    LOCATION("Amazon-Spire", 2, Level_Name[0], Logic.slipstream, Logic.slipstream, Logic.dash_or_slip),
+    LOCATION("Amazon-Neighboring Mountain", 3, Level_Name[0], Logic.slipstream, Logic.none, Logic.none),
+    LOCATION("Amazon-Ravine Cliff Cave", 4, Level_Name[0], Logic.slipstream, Logic.none, Logic.none),
+    LOCATION("Amazon-Pressurepoint's Corner", 5, Level_Name[0], Logic.none, Logic.none, Logic.none),
+    LOCATION("Amazon-Foot of the Mountain", 6, Level_Name[0], Logic.none, Logic.none, Logic.none),
+    LOCATION("Amazon-Mountain Ruins", 7, Level_Name[0], Logic.none, Logic.none, Logic.none),
+    LOCATION("Amazon-Before the Waterfall Bridge", 8, Level_Name[0], Logic.none, Logic.none, Logic.none),
+    LOCATION("Amazon-Spidertank Triplets", 9, Level_Name[0], Logic.slip_or_high, Logic.none, Logic.none),
+    LOCATION("Amazon-Ruined Temple Alcove", 10, Level_Name[0], Logic.none, Logic.none, Logic.none),
+    LOCATION("Amazon-Forest before the Bridge", 11, Level_Name[0], Logic.none, Logic.none, Logic.none),
+    LOCATION("Amazon-Ruined Temple Ledge", 12, Level_Name[0], Logic.none, Logic.none, Logic.none),
+    LOCATION("Amazon-Forest before Firefight", 13, Level_Name[0], Logic.none, Logic.none, Logic.none),
+    LOCATION("Amazon-Tutorial Minicon", 14, Level_Name[0], Logic.none, Logic.none, Logic.none),
+    LOCATION("Amazon-Ruined Temple Courtyard", 15, Level_Name[0], Logic.none, Logic.none, Logic.none),
+    LOCATION("Amazon-Light Unit Party", 16, Level_Name[0], Logic.none, Logic.none, Logic.none),
+    LOCATION("Amazon-Hidden Cave", 17, Level_Name[0], Logic.none, Logic.none, Logic.none),
+    LOCATION("Amazon-Riverside Ledge", 18, Level_Name[0], Logic.none, Logic.none, Logic.none),
+    LOCATION("Amazon-Waterfall Base", 19, Level_Name[0], Logic.none, Logic.none, Logic.none),
+    LOCATION("Amazon-Forest after the Bridge", 20, Level_Name[0], Logic.none, Logic.none, Logic.none),
+    LOCATION("Amazon-Surprise", 21, Level_Name[0], Logic.slipstream, Logic.none, Logic.none),
+    LOCATION("Amazon-Forgettable Location", 22, Level_Name[0], Logic.slipstream, Logic.none, Logic.none),
+    LOCATION("Amazon-Medium Unit Party", 23, Level_Name[0], Logic.slipstream, Logic.none, Logic.none),
+    LOCATION("Amazon-Forest Across from the Basin 1", 24, Level_Name[0], Logic.slipstream, Logic.none, Logic.none),
+    LOCATION("Amazon-Forest Across from the Basin 2", 25, Level_Name[0], Logic.slipstream, Logic.none, Logic.none),
     
     #Antarctica
-    LOCATION("Antarctica-Rock of Power", 1026, Level_Name[1]),
-    LOCATION("Antarctica-Research Base Office 1", 1027, Level_Name[1]),
-    LOCATION("Antarctica-Midfield Beacon", 1028, Level_Name[1]),
-    LOCATION("Antarctica-Hide-and-Seek Champion", 1029, Level_Name[1]),
-    LOCATION("Antarctica-Research Base Containers 1", 1030, Level_Name[1]),
-    LOCATION("Antarctica-Research Base Containers 2", 1031, Level_Name[1]),
-    LOCATION("Antarctica-Research Base Office 3", 1032, Level_Name[1]),
-    LOCATION("Antarctica-Crashed Icebreaker", 1033, Level_Name[1]),
-    LOCATION("Antarctica-Research Center Hangar", 1034, Level_Name[1]),
-    LOCATION("Antarctica-Beachfront Property", 1035, Level_Name[1]),
-    LOCATION("Antarctica-Crashed Plane", 1036, Level_Name[1]),
-    LOCATION("Antarctica-Research Base Office 4", 1037, Level_Name[1]),
-    LOCATION("Antarctica-Crevasse Field Overlook", 1038, Level_Name[1]),
-    LOCATION("Antarctica-Lonely Island", 1039, Level_Name[1]),
-    LOCATION("Antarctica-Research Base Office 2", 1040, Level_Name[1]),
-    LOCATION("Antarctica-Across the Field", 1041, Level_Name[1]),
+    LOCATION("Antarctica-Rock of Power", 1026, Level_Name[1], Logic.highjump, Logic.none, Logic.none),
+    LOCATION("Antarctica-Research Base Office 1", 1027, Level_Name[1], Logic.explosive, Logic.explosive, Logic.explosive),
+    LOCATION("Antarctica-Midfield Beacon", 1028, Level_Name[1], Logic.slipstream, Logic.slip_or_hail, Logic.slip_dash_damage),
+    LOCATION("Antarctica-Hide-and-Seek Champion", 1029, Level_Name[1], Logic.none, Logic.none, Logic.none),
+    LOCATION("Antarctica-Research Base Containers 1", 1030, Level_Name[1], Logic.explosive, Logic.explosive, Logic.explosive),
+    LOCATION("Antarctica-Research Base Containers 2", 1031, Level_Name[1], Logic.explosive, Logic.explosive, Logic.explosive),
+    LOCATION("Antarctica-Research Base Office 3", 1032, Level_Name[1], Logic.explosive, Logic.explosive, Logic.explosive),
+    LOCATION("Antarctica-Crashed Icebreaker", 1033, Level_Name[1], Logic.none, Logic.none, Logic.none),
+    LOCATION("Antarctica-Research Center Hangar", 1034, Level_Name[1], Logic.none, Logic.none, Logic.none),
+    LOCATION("Antarctica-Beachfront Property", 1035, Level_Name[1], Logic.none, Logic.none, Logic.none),
+    LOCATION("Antarctica-Crashed Plane", 1036, Level_Name[1], Logic.none, Logic.none, Logic.none),
+    LOCATION("Antarctica-Research Base Office 4", 1037, Level_Name[1], Logic.explosive, Logic.explosive, Logic.explosive),
+    LOCATION("Antarctica-Crevasse Field Overlook", 1038, Level_Name[1], Logic.none, Logic.none, Logic.none),
+    LOCATION("Antarctica-Lonely Island", 1039, Level_Name[1], Logic.slipstream, Logic.slipstream, Logic.slip_or_hail),
+    LOCATION("Antarctica-Research Base Office 2", 1040, Level_Name[1], Logic.explosive, Logic.explosive, Logic.explosive),
+    LOCATION("Antarctica-Across the Field", 1041, Level_Name[1], Logic.none, Logic.none, Logic.none),
     
     #Deep Amazon
-    LOCATION("Deep Amazon-Island Altar", 2042, Level_Name[2]),
-    LOCATION("Deep Amazon-Top of the Temple", 2043, Level_Name[2]),
-    LOCATION("Deep Amazon-Spawn Ledge", 2044, Level_Name[2]),
-    LOCATION("Deep Amazon-Waterfall Rock", 2045, Level_Name[2]),
-    LOCATION("Deep Amazon-Jungle Ruins", 2046, Level_Name[2]),
-    LOCATION("Deep Amazon-Patrolling Dropship", 2047, Level_Name[2]),
-    LOCATION("Deep Amazon-Jungle Village Outskirts", 2048, Level_Name[2]),
-    LOCATION("Deep Amazon-Field before the Bridge", 2049, Level_Name[2]),
-    LOCATION("Deep Amazon-Temple Climb", 2050, Level_Name[2]),
-    LOCATION("Deep Amazon-Mid-Jungle Ditch", 2051, Level_Name[2]),
-    LOCATION("Deep Amazon-Village at the Foot of the Hill", 2052, Level_Name[2]),
-    LOCATION("Deep Amazon-Jungle Village Warpgate", 2053, Level_Name[2]),
-    LOCATION("Deep Amazon-Temple Dead End", 2054, Level_Name[2]),
-    LOCATION("Deep Amazon-Temple Pool", 2055, Level_Name[2]),
-    LOCATION("Deep Amazon-Antechamber Alcove", 2056, Level_Name[2]),
-    LOCATION("Deep Amazon-Forest before the Bridge", 2057, Level_Name[2]),
-    LOCATION("Deep Amazon-Antechamber", 2058, Level_Name[2]),
-    LOCATION("Deep Amazon-Temple Side-Path", 2059, Level_Name[2]),
-    LOCATION("Deep Amazon-Behind the Temple", 2060, Level_Name[2]),
+    LOCATION("Deep Amazon-Island Altar", 2042, Level_Name[2], Logic.slipstream, Logic.slip_or_hail, Logic.slip_or_damage),
+    LOCATION("Deep Amazon-Top of the Temple", 2043, Level_Name[2], Logic.none, Logic.none, Logic.none),
+    LOCATION("Deep Amazon-Spawn Ledge", 2044, Level_Name[2], Logic.slipstream, Logic.slip_dash_hail, Logic.slip_dash_damage),
+    LOCATION("Deep Amazon-Waterfall Rock", 2045, Level_Name[2], Logic.slipstream, Logic.dash_or_slip, Logic.slip_dash_hail),
+    LOCATION("Deep Amazon-Jungle Ruins", 2046, Level_Name[2], Logic.none, Logic.none, Logic.none),
+    LOCATION("Deep Amazon-Patrolling Dropship", 2047, Level_Name[2], Logic.slipstream, Logic.slipstream, Logic.slipstream),
+    LOCATION("Deep Amazon-Jungle Village Outskirts", 2048, Level_Name[2], Logic.none, Logic.none, Logic.none),
+    LOCATION("Deep Amazon-Field before the Bridge", 2049, Level_Name[2], Logic.none, Logic.none, Logic.none),
+    LOCATION("Deep Amazon-Temple Climb", 2050, Level_Name[2], Logic.none, Logic.none, Logic.none),
+    LOCATION("Deep Amazon-Mid-Jungle Ditch", 2051, Level_Name[2], Logic.none, Logic.none, Logic.none),
+    LOCATION("Deep Amazon-Village at the Foot of the Hill", 2052, Level_Name[2], Logic.none, Logic.none, Logic.none),
+    LOCATION("Deep Amazon-Jungle Village Warpgate", 2053, Level_Name[2], Logic.none, Logic.none, Logic.none),
+    LOCATION("Deep Amazon-Temple Dead End", 2054, Level_Name[2], Logic.none, Logic.none, Logic.none),
+    LOCATION("Deep Amazon-Temple Pool", 2055, Level_Name[2], Logic.highjump, Logic.none, Logic.none),
+    LOCATION("Deep Amazon-Antechamber Alcove", 2056, Level_Name[2], Logic.highjump, Logic.none, Logic.none),
+    LOCATION("Deep Amazon-Forest before the Bridge", 2057, Level_Name[2], Logic.none, Logic.none, Logic.none),
+    LOCATION("Deep Amazon-Antechamber", 2058, Level_Name[2], Logic.none, Logic.none, Logic.none),
+    LOCATION("Deep Amazon-Temple Side-Path", 2059, Level_Name[2], Logic.none, Logic.none, Logic.none),
+    LOCATION("Deep Amazon-Behind the Temple", 2060, Level_Name[2], Logic.none, Logic.none, Logic.none),
     
     #Mid Atlantic
-    LOCATION("Mid Atlantic-Vanilla Progression", 3061, Level_Name[3]),
-    LOCATION("Mid Atlantic-Distant Island", 3062, Level_Name[3]),
-    LOCATION("Mid Atlantic-Pinnacle Rock", 3063, Level_Name[3]),
-    LOCATION("Mid Atlantic-Atoll", 3064, Level_Name[3]),
+    LOCATION("Mid Atlantic-Vanilla Progression", 3061, Level_Name[3], Logic.none, Logic.none, Logic.none),
+    LOCATION("Mid Atlantic-Distant Island", 3062, Level_Name[3], Logic.slipstream, Logic.slipstream, Logic.slipstream),
+    LOCATION("Mid Atlantic-Pinnacle Rock", 3063, Level_Name[3], Logic.none, Logic.none, Logic.none),
+    LOCATION("Mid Atlantic-Atoll", 3064, Level_Name[3], Logic.none, Logic.none, Logic.none),
     
     #Alaska
-    LOCATION("Alaska-Mountaintop", 4069, Level_Name[4]),
-    LOCATION("Alaska-Small Forest", 4070, Level_Name[4]),
-    LOCATION("Alaska-Cave's Far Ledge", 4071, Level_Name[4]),
-    LOCATION("Alaska-Cave's Right Fork", 4072, Level_Name[4]),
-    LOCATION("Alaska-Cave's Left Fork", 4073, Level_Name[4]),
-    LOCATION("Alaska-Cave's Pool", 4074, Level_Name[4]),
-    LOCATION("Alaska-Along the Canyon", 4075, Level_Name[4]),
-    LOCATION("Alaska-Ocean Overlook", 4076, Level_Name[4]),
-    LOCATION("Alaska-Hidden Hill", 4077, Level_Name[4]),
-    LOCATION("Alaska-Canyon Clearing Ledge 1", 4078, Level_Name[4]),
-    LOCATION("Alaska-Battlefield", 4079, Level_Name[4]),
-    LOCATION("Alaska-Canyon Clearing Ledge 2", 4080, Level_Name[4]),
-    LOCATION("Alaska-Dropship Island", 4081, Level_Name[4]),
-    LOCATION("Alaska-Peninsula", 4082, Level_Name[4]),
-    LOCATION("Alaska-Escape", 4083, Level_Name[4]),
-    LOCATION("Alaska-Hillside", 4084, Level_Name[4]),
+    LOCATION("Alaska-Mountaintop", 4069, Level_Name[4], Logic.highjump, Logic.highjump, Logic.none),
+    LOCATION("Alaska-Small Forest", 4070, Level_Name[4], Logic.none, Logic.none, Logic.none),
+    LOCATION("Alaska-Cave's Far Ledge", 4071, Level_Name[4], Logic.slip_and_high, Logic.high_dash_or_slip, Logic.dash_or_slip),
+    LOCATION("Alaska-Cave's Right Fork", 4072, Level_Name[4], Logic.highjump, Logic.highjump, Logic.none),
+    LOCATION("Alaska-Cave's Left Fork", 4073, Level_Name[4], Logic.highjump, Logic.highjump, Logic.none),
+    LOCATION("Alaska-Cave's Pool", 4074, Level_Name[4], Logic.highjump, Logic.highjump, Logic.none),
+    LOCATION("Alaska-Along the Canyon", 4075, Level_Name[4], Logic.none, Logic.none, Logic.none),
+    LOCATION("Alaska-Ocean Overlook", 4076, Level_Name[4], Logic.none, Logic.none, Logic.none),
+    LOCATION("Alaska-Hidden Hill", 4077, Level_Name[4], Logic.none, Logic.none, Logic.none),
+    LOCATION("Alaska-Canyon Clearing Ledge 1", 4078, Level_Name[4], Logic.none, Logic.none, Logic.none),
+    LOCATION("Alaska-Battlefield", 4079, Level_Name[4], Logic.none, Logic.none, Logic.none),
+    LOCATION("Alaska-Canyon Clearing Ledge 2", 4080, Level_Name[4], Logic.none, Logic.none, Logic.none),
+    LOCATION("Alaska-Dropship Island", 4081, Level_Name[4], Logic.slipstream, Logic.none, Logic.none),
+    LOCATION("Alaska-Peninsula", 4082, Level_Name[4], Logic.none, Logic.none, Logic.none),
+    LOCATION("Alaska-Escape", 4083, Level_Name[4], Logic.highjump, Logic.highjump, Logic.none),
+    LOCATION("Alaska-Hillside", 4084, Level_Name[4], Logic.none, Logic.none, Logic.none),
     
     #Starship
-    LOCATION("Starship-Start of the Climb", 5085, Level_Name[5]),
-    LOCATION("Starship-First Steps", 5086, Level_Name[5]),
-    LOCATION("Starship-Main Elevator", 5087, Level_Name[5]),
-    LOCATION("Starship-Sideways Elevator", 5088, Level_Name[5]),
-    LOCATION("Starship-Lower Dropship", 5089, Level_Name[5]),
-    LOCATION("Starship-Bait", 5090, Level_Name[5]),
+    LOCATION("Starship-Start of the Climb", 5085, Level_Name[5], Logic.highjump, Logic.highjump, Logic.slip_or_high),
+    LOCATION("Starship-First Steps", 5086, Level_Name[5], Logic.highjump, Logic.highjump, Logic.slip_or_high),
+    LOCATION("Starship-Main Elevator", 5087, Level_Name[5], Logic.highjump, Logic.highjump, Logic.slip_or_high),
+    LOCATION("Starship-Sideways Elevator", 5088, Level_Name[5], Logic.highjump, Logic.highjump, Logic.slip_or_high),
+    LOCATION("Starship-Lower Dropship", 5089, Level_Name[5], Logic.highjump, Logic.highjump, Logic.slip_or_high),
+    LOCATION("Starship-Bait", 5090, Level_Name[5], Logic.highjump, Logic.highjump, Logic.slip_or_high),
     LOCATION("Starship-Free Space", 5091, Level_Name[5]),
-    LOCATION("Starship-Across the Gap", 5092, Level_Name[5]),
-    LOCATION("Starship-Early Gift", 5093, Level_Name[5]),
-    LOCATION("Starship-Bridge", 5094, Level_Name[5]),
-    LOCATION("Starship-Top of the Crashed Ship", 5096, Level_Name[5]),
-    LOCATION("Starship-Dropdown 1", 5097, Level_Name[5]),
-    LOCATION("Starship-Risky Jump", 5098, Level_Name[5]),
-    LOCATION("Starship-Rock 1", 5099, Level_Name[5]),
-    LOCATION("Starship-Middle Dropship", 5100, Level_Name[5]),
-    LOCATION("Starship-Dropdown 2", 5101, Level_Name[5]),
-    LOCATION("Starship-Rock 2", 5102, Level_Name[5]),
-    LOCATION("Starship-Rock 3", 5103, Level_Name[5]),
-    LOCATION("Starship-Rock 4", 5104, Level_Name[5]),
+    LOCATION("Starship-Across the Gap", 5092, Level_Name[5], Logic.highjump, Logic.highjump, Logic.slip_or_high),
+    LOCATION("Starship-Early Gift", 5093, Level_Name[5], Logic.highjump, Logic.highjump, Logic.slip_or_high),
+    LOCATION("Starship-Bridge", 5094, Level_Name[5], Logic.highjump, Logic.highjump, Logic.slip_or_high),
+    LOCATION("Starship-Top of the Crashed Ship", 5096, Level_Name[5], Logic.highjump, Logic.highjump, Logic.slip_or_high),
+    LOCATION("Starship-Dropdown 1", 5097, Level_Name[5], Logic.highjump, Logic.highjump, Logic.slip_or_high),
+    LOCATION("Starship-Risky Jump", 5098, Level_Name[5], Logic.highjump, Logic.highjump, Logic.slip_or_high),
+    LOCATION("Starship-Rock 1", 5099, Level_Name[5], Logic.dash_high_slip, Logic.dash_high_slip, Logic.slipstream),
+    LOCATION("Starship-Middle Dropship", 5100, Level_Name[5], Logic.highjump, Logic.highjump, Logic.slip_or_high),
+    LOCATION("Starship-Dropdown 2", 5101, Level_Name[5], Logic.highjump, Logic.highjump, Logic.slip_or_high),
+    LOCATION("Starship-Rock 2", 5102, Level_Name[5], Logic.dash_high_slip, Logic.dash_high_slip, Logic.slipstream),
+    LOCATION("Starship-Rock 3", 5103, Level_Name[5], Logic.highjump, Logic.highjump, Logic.slip_or_high),
+    LOCATION("Starship-Rock 4", 5104, Level_Name[5], Logic.dash_high_slip, Logic.dash_high_slip, Logic.slipstream),
     
     #Pacific Island
-    LOCATION("Pacific Island-Small Silo", 6105, Level_Name[6]),
-    LOCATION("Pacific Island-Moai", 6106, Level_Name[6]),
-    LOCATION("Pacific Island-Back of the Volcano", 6107, Level_Name[6]),
-    LOCATION("Pacific Island-Volcano Path", 6108, Level_Name[6]),
-    LOCATION("Pacific Island-Lighthouse", 6109, Level_Name[6]),
-    LOCATION("Pacific Island-Waterfall Climb", 6110, Level_Name[6]),
-    LOCATION("Pacific Island-Stronghold Ledge", 6111, Level_Name[6]),
-    LOCATION("Pacific Island-High Volcano Ledge", 6112, Level_Name[6]),
-    LOCATION("Pacific Island-Forest Basin", 6113, Level_Name[6]),
-    LOCATION("Pacific Island-Hidden Ledge", 6114, Level_Name[6]),
-    LOCATION("Pacific Island-Above the Waterfall", 6115, Level_Name[6]),
-    LOCATION("Pacific Island-Large Silo", 6116, Level_Name[6]),
-    LOCATION("Pacific Island-Small Island", 6117, Level_Name[6]),
-    LOCATION("Pacific Island-Bunker Plateau 2, Room", 6118, Level_Name[6]),
-    LOCATION("Pacific Island-Bunker Plateau 3, Tower", 6119, Level_Name[6]),
-    LOCATION("Pacific Island-Bunker Moai 2, Maze", 6120, Level_Name[6]),
-    LOCATION("Pacific Island-Bunker Plateau 1, Maze", 6121, Level_Name[6]),
-    LOCATION("Pacific Island-Bunker Lighthouse 3, Room", 6122, Level_Name[6]),
-    LOCATION("Pacific Island-Bunker Moai 1, Bridge", 6123, Level_Name[6]),
-    LOCATION("Pacific Island-Bunker Lighthouse 1, Bridge", 6124, Level_Name[6]),
-    LOCATION("Pacific Island-Bunker Moai 3, Room", 6125, Level_Name[6]),
-    LOCATION("Pacific Island-Bunker Lighthouse 2, Tower", 6126, Level_Name[6]),
+    LOCATION("Pacific Island-Small Silo", 6105, Level_Name[6], Logic.explosive_and_slip, Logic.explosive_and_slip, Logic.explosive),
+    LOCATION("Pacific Island-Moai", 6106, Level_Name[6], Logic.slipstream, Logic.slipstream, Logic.none),
+    LOCATION("Pacific Island-Back of the Volcano", 6107, Level_Name[6], Logic.slipstream, Logic.slipstream, Logic.dash_or_slip),
+    LOCATION("Pacific Island-Volcano Path", 6108, Level_Name[6], Logic.slipstream, Logic.slipstream, Logic.dash_or_slip),
+    LOCATION("Pacific Island-Lighthouse", 6109, Level_Name[6], Logic.slipstream, Logic.none, Logic.none),
+    LOCATION("Pacific Island-Waterfall Climb", 6110, Level_Name[6], Logic.slipstream, Logic.none, Logic.none),
+    LOCATION("Pacific Island-Stronghold Ledge", 6111, Level_Name[6], Logic.slipstream, Logic.slipstream, Logic.dash_or_slip),
+    LOCATION("Pacific Island-High Volcano Ledge", 6112, Level_Name[6], Logic.slipstream, Logic.slipstream, Logic.dash_or_slip),
+    LOCATION("Pacific Island-Forest Basin", 6113, Level_Name[6], Logic.none, Logic.none, Logic.none),
+    LOCATION("Pacific Island-Hidden Ledge", 6114, Level_Name[6], Logic.slipstream, Logic.none, Logic.none),
+    LOCATION("Pacific Island-Above the Waterfall", 6115, Level_Name[6], Logic.slipstream, Logic.slipstream, Logic.none),
+    LOCATION("Pacific Island-Large Silo", 6116, Level_Name[6], Logic.explosive_and_slip, Logic.explosive_and_slip, Logic.explosive),
+    LOCATION("Pacific Island-Small Island", 6117, Level_Name[6], Logic.slipstream, Logic.slipstream, Logic.none),
+    LOCATION("Pacific Island-Bunker Plateau 2, Room", 6118, Level_Name[6], Logic.slipstream, Logic.none, Logic.none),
+    LOCATION("Pacific Island-Bunker Plateau 3, Tower", 6119, Level_Name[6], Logic.slipstream, Logic.none, Logic.none),
+    LOCATION("Pacific Island-Bunker Moai 2, Maze", 6120, Level_Name[6], Logic.slipstream, Logic.slipstream, Logic.none),
+    LOCATION("Pacific Island-Bunker Plateau 1, Maze", 6121, Level_Name[6], Logic.slipstream, Logic.none, Logic.none),
+    LOCATION("Pacific Island-Bunker Lighthouse 3, Room", 6122, Level_Name[6], Logic.slipstream, Logic.none, Logic.none),
+    LOCATION("Pacific Island-Bunker Moai 1, Bridge", 6123, Level_Name[6], Logic.slipstream, Logic.slipstream, Logic.none),
+    LOCATION("Pacific Island-Bunker Lighthouse 1, Bridge", 6124, Level_Name[6], Logic.slipstream, Logic.none, Logic.none),
+    LOCATION("Pacific Island-Bunker Moai 3, Room", 6125, Level_Name[6], Logic.slipstream, Logic.slipstream, Logic.none),
+    LOCATION("Pacific Island-Bunker Lighthouse 2, Tower", 6126, Level_Name[6], Logic.slipstream, Logic.none, Logic.none),
     
     #Extra Beginner Location
-    LOCATION("Beginner Location", 999, "Menu"),
+    LOCATION("Beginner Location", 999, "Menu", Logic.none, Logic.none, Logic.none),
     
     #Boss Locations
-    LOCATION("Amazon Boss", 9001, Level_Name[0]),
-    LOCATION("Antarctica Boss", 9002, Level_Name[1]),
-    LOCATION("Deep Amazon Boss", 9003, Level_Name[2]),
-    LOCATION("Mid Atlantic Boss", 9004, Level_Name[3]),
-    LOCATION("Alaska Complete", 9005, Level_Name[4]),
-    LOCATION("Starship Boss", 9006, Level_Name[5]),
-    LOCATION("Pacific Island Boss", 9007, Level_Name[6])
+    LOCATION("Amazon Boss", 9001, Level_Name[0], Logic.none, Logic.none, Logic.none),
+    LOCATION("Antarctica Boss", 9002, Level_Name[1], Logic.none, Logic.none, Logic.none),
+    LOCATION("Deep Amazon Boss", 9003, Level_Name[2], Logic.none, Logic.none, Logic.none),
+    LOCATION("Mid Atlantic Boss", 9004, Level_Name[3], Logic.slip_range_look, Logic.slip_range_look, Logic.slipstream),
+    LOCATION("Alaska Complete", 9005, Level_Name[4], Logic.highjump, Logic.highjump, Logic.none),
+    LOCATION("Starship Boss", 9006, Level_Name[5], Logic.highjump, Logic.highjump, Logic.slip_or_high),
+    LOCATION("Pacific Island Boss", 9007, Level_Name[6], Logic.slipstream, Logic.slipstream, Logic.dash_or_slip)
 ]
 
 

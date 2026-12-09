@@ -28,6 +28,9 @@ class Transformers04World(World):
     log = logging.getLogger()
     
     
+    def generate_early(self):
+        # generate level order here
+    
     
     def create_regions(self):
         regions.create_and_connect_regions(self)
@@ -46,7 +49,7 @@ class Transformers04World(World):
         return items.get_random_filler_item_name(self)
     
     def fill_slot_data(self) -> Mapping[str, Any]:
-        return self.options.as_dict(
+        slot_data = self.options.as_dict(
             "trap_chance", 
             "minicon_count", 
             "add_starting_location", 
@@ -63,6 +66,8 @@ class Transformers04World(World):
             "bunkers_not_progressive",
             "add_boss_locations"
         )
+        slot_data["level_order"] = #Level order goes here
+        return slot_data
     
     def generate_output(self, output_directory: str):
         patch.generate_patch(self, output_directory)

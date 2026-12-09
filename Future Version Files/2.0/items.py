@@ -77,8 +77,4 @@ def create_all_items(world: Transformers04World):
     if world.options.randomize_levels:
         if not world.options.add_boss_locations:
             if start_level_detected:
-                unlocks = database.Level_Unlocks
-                for x in range(len(database.Level_Unlocks)):
-                    if world.options.start_inventory.get(database.Level_Unlocks[x], 0) > 0:
-                        unlocks.remove(database.Level_Unlocks[x])
                 
