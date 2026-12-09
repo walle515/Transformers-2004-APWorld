@@ -34,7 +34,7 @@ def set_all_entrance_rules(world: Transformers04World) -> None:
     number_minicons = lambda state: sum(state.has(minicon, world.player) for minicon in database.Minicons) >= world.options.minicon_count.value
     
     unicron_entrance_rule = lambda state: (number_minicons(state) 
-                                            and state.has("Unicron Level Unlock", world.player)
+                                            and state.has("Cybertron Level Unlock", world.player)
                                             and (state.has("All Bosses Beaten", world.player) or (world.options.goal_option != options.GoalOption.option_Bosses)))
     world.set_rule(unicron_entrance, unicron_entrance_rule)
     

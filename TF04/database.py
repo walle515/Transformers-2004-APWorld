@@ -128,7 +128,7 @@ ITEM_NAME_TO_ID: dict[str,int] = {
     "Alaska Level Unlock": 164,
     "Starship Level Unlock": 165,
     "Pacific Island Level Unlock": 166,
-    "Unicron Level Unlock": 167
+    "Cybertron Level Unlock": 167
 }
 
 
@@ -320,7 +320,7 @@ Level_Unlocks = [
     "Alaska Level Unlock",
     "Starship Level Unlock",
     "Pacific Island Level Unlock",
-    "Unicron Level Unlock"
+    "Cybertron Level Unlock"
 ]
 
 
@@ -443,7 +443,7 @@ Start_Progressive_Items = [
     "Alaska Level Unlock",
     "Starship Level Unlock",
     "Pacific Island Level Unlock",
-    "Unicron Level Unlock"
+    "Cybertron Level Unlock"
 ]
 
 

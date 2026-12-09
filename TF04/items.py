@@ -154,7 +154,7 @@ DEFAULT_ITEM_CLASSIFICATIONS = {
     "Alaska Level Unlock": ItemClassification.progression,
     "Starship Level Unlock": ItemClassification.progression,
     "Pacific Island Level Unlock": ItemClassification.progression,
-    "Unicron Level Unlock": ItemClassification.progression,
+    "Cybertron Level Unlock": ItemClassification.progression,
     
 }
 
@@ -339,7 +339,7 @@ def create_all_items(world: Transformers04World) -> None:
                     itempool.append(world.create_item(database.Level_Unlocks[x]))
                 else:
                     levels += 1
-            if levels == 1 and starting_items.get("Unicron Level Unlock", 0) > 0:
+            if levels == 1 and starting_items.get("Cybertron Level Unlock", 0) > 0:
                 add_amazon = True
             else:
                 itempool.append(world.create_item("Amazon Level Unlock"))
@@ -360,7 +360,7 @@ def create_all_items(world: Transformers04World) -> None:
                     itempool.append(world.create_item("Starship Level Unlock"))
                 if rand_num != 6:
                     itempool.append(world.create_item("Pacific Island Level Unlock"))
-                itempool.append(world.create_item("Unicron Level Unlock"))
+                itempool.append(world.create_item("Cybertron Level Unlock"))
             else:
                 print("TF04 World Random Num: " + str(rand_num_2))
                 if rand_num_2 != 0:
@@ -376,7 +376,7 @@ def create_all_items(world: Transformers04World) -> None:
                 if rand_num_2 != 5:
                     itempool.append(world.create_item("Pacific Island Level Unlock"))
                 itempool.append(world.create_item("Starship Level Unlock"))
-                itempool.append(world.create_item("Unicron Level Unlock"))
+                itempool.append(world.create_item("Cybertron Level Unlock"))
     else:
         amazon_boss = world.get_location("Amazon Boss")
         amazon_boss.place_locked_item(world.create_item("Antarctica Level Unlock"))
@@ -391,7 +391,7 @@ def create_all_items(world: Transformers04World) -> None:
         starship_boss = world.get_location("Starship Boss")
         starship_boss.place_locked_item(world.create_item("Pacific Island Level Unlock"))
         pacific_island_boss = world.get_location("Pacific Island Boss")
-        pacific_island_boss.place_locked_item(world.create_item("Unicron Level Unlock"))
+        pacific_island_boss.place_locked_item(world.create_item("Cybertron Level Unlock"))
     
     
     

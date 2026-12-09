@@ -143,14 +143,14 @@ ITEMS = [
     
     
     #Level Unlocks (subtrack 160 for level ID)
-    ITEM("Amazon Level Unlock", 160, ItemClassification.progression),
-    ITEM("Antarctica Level Unlock", 161, ItemClassification.progression),
-    ITEM("Deep Amazon Level Unlock", 162, ItemClassification.progression),
-    ITEM("Mid Atlantic Level Unlock", 163, ItemClassification.progression),
-    ITEM("Alaska Level Unlock", 164, ItemClassification.progression),
-    ITEM("Starship Level Unlock", 165, ItemClassification.progression),
-    ITEM("Pacific Island Level Unlock", 166, ItemClassification.progression),
-    ITEM("Unicron Level Unlock", 167, ItemClassification.progression),
+    ITEM(Level_Name[0] + " Level Unlock", 160, ItemClassification.progression),
+    ITEM(Level_Name[1] + " Level Unlock", 161, ItemClassification.progression),
+    ITEM(Level_Name[2] + " Level Unlock", 162, ItemClassification.progression),
+    ITEM(Level_Name[3] + " Level Unlock", 163, ItemClassification.progression),
+    ITEM(Level_Name[4] + " Level Unlock", 164, ItemClassification.progression),
+    ITEM(Level_Name[5] + " Level Unlock", 165, ItemClassification.progression),
+    ITEM(Level_Name[6] + " Level Unlock", 166, ItemClassification.progression),
+    ITEM(Level_Name[7] + " Level Unlock", 167, ItemClassification.progression),
     
     # Progressive Level Unlock for non-random levels
     ITEM("Progressive Level Unlock", 168, ItemClassification.progression)
@@ -216,7 +216,7 @@ class LOCATION:
 
 
 
-#Location name, ID, Level Name, Default Logic, Easy Skip Logic, Hard Skip Logic, special requirement(s)
+#Location name, ID, Level Name, Default Logic, Easy Skip Logic, Hard Skip Logic
 LOCATIONS = [
     #Amazon
     LOCATION("Amazon-Claymore Cave", 1, Level_Name[0], Logic.none, Logic.none, Logic.none),
